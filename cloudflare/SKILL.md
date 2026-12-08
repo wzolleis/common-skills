@@ -69,8 +69,11 @@ Worker und die lokale Umgebung funktionieren. Was nur ein Projekt betrifft, steh
 
 ## Variablen und Secrets
 
-- Variablen ohne Geheimnis in `wrangler.jsonc` unter `vars`, Secrets mit `npx wrangler secret put <NAME>` (fragt
-  den Wert ab, der User gibt ihn ein). `npx wrangler secret list` zeigt die Namen.
+- Variablen ohne Geheimnis in `wrangler.jsonc` unter `vars`, Secrets mit `npx wrangler secret put <NAME>`.
+  `npx wrangler secret list` zeigt nur die Namen, nie die Werte.
+- **Den Wert immer per Pipe übergeben:** `printf '<wert>' | npx wrangler secret put <NAME>`. Im `!`-Modus von
+  Claude Code gibt es keine Eingabe: die Abfrage von wrangler speichert dann einen leeren Wert und meldet trotzdem
+  „Success“. Ein geheimer Wert gehört nicht in den Chat, dann führt der User den Befehl in einem eigenen Terminal aus.
 - Damit `Env` ein Secret kennt, steht es in `.dev.vars.example` (lokal leer oder mit einem Wert für die
   Entwicklung) und danach `npm run types`.
 - Nie Secrets in `wrangler.jsonc`, im Code oder in einem Commit.
@@ -82,8 +85,26 @@ Worker und die lokale Umgebung funktionieren. Was nur ein Projekt betrifft, steh
   Der Name des Workers im Dashboard muss `name` in `wrangler.jsonc` entsprechen.
 - Workers Builds setzt `WORKERS_CI_COMMIT_SHA`, `vite.config.ts` nimmt daraus den Commit für den Dialog „Version“.
 - `npx wrangler deployments list` zeigt die Deploys, `npx wrangler tail` die Logs der Produktion live.
-- Befehle, die den Browser öffnen oder einen Wert abfragen (`wrangler login`, `wrangler secret put`), führt der User
-  mit `! npx wrangler …` aus.
+- Befehle, die den Browser öffnen (`wrangler login`), führt der User mit `! npx wrangler …` aus. Für Secrets siehe
+  „Variablen und Secrets“: per Pipe, nie mit der Abfrage im `!`-Modus.
+
+## Vorschauen
+
+Workers Builds lädt für jeden anderen Branch eine Vorschau hoch (`<id>-<worker>.<subdomain>.workers.dev`).
+
+- **Bindings werden nicht geerbt.** Mit D1 bricht der Upload ab („missing a `previews` block“). Die Vorschau bekommt
+  ein eigenes D1 (`npx wrangler d1 create <name>-preview`) im Block `previews` von `wrangler.jsonc`, nie das D1 der
+  Produktion. Auch `observability` steht dort eigens, sonst gibt es für Vorschauen keine Logs.
+- **Die `d1`-Befehle kennen den Block `previews` nicht.** Migrationen und Skripte gegen das D1 der Vorschau laufen
+  mit einer eigenen kleinen Konfiguration, z. B.
+  `wrangler d1 migrations apply DB --remote --config wrangler.preview.jsonc`. Eine neue Migration kommt dort vor
+  dem Push des Branches an.
+- **Secrets** (z. B. `ACCESS_TEAM_DOMAIN`, `ACCESS_AUD`) für alle Vorschauen in der Preview base config:
+  `printf '<wert>' | npx wrangler preview base-config secret put <NAME>`. Für eine bestehende Vorschau:
+  `npx wrangler preview secret put <NAME> --name <branch>`, das erzeugt sofort ein neues Deployment.
+- **Logs:** `wrangler tail` zeigt nur die Produktion. Logs einer Vorschau stehen im Dashboard (Observability, Feld
+  `preview`). Ein 500 mit `wallTimeMs: 0` heißt: der Worker ist vor jedem Netzwerk- oder D1-Zugriff gescheitert, z. B.
+  an fehlenden oder leeren Secrets.
 
 ## Cloudflare Access
 
