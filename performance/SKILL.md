@@ -63,13 +63,17 @@ Für welche Aggregate es im Projekt umgesetzt ist, steht im Projekt-Skill.
 
 # Dependencies
 
-Beim Aufnehmen einer neuen Dependency oder einer neuen Version einer Dependency:
+Beim Aufnehmen einer neuen Dependency oder einer neuen Version einer Dependency (wie Updates ablaufen, beschreibt
+der Skill `dependencies`):
 
-- `npm run build` vorher und nachher vergleichen: Wird der Haupt-Chunk oder das CSS deutlich größer?
+- `npm run build` vorher und nachher vergleichen: Wird das JavaScript beim Start oder das CSS deutlich größer?
+  Zum JavaScript beim Start gehören der Haupt-Chunk und alle Chunks, die `dist/index.html` per `modulepreload`
+  lädt. Ein neues Vite oder Rolldown verteilt den Code anders auf die Chunks: Der Haupt-Chunk kann sich
+  verdoppeln, ohne dass beim Start mehr geladen wird.
 - Keine zweite Bibliothek für dasselbe Thema, z. B. kein Luxon neben Temporal.
 - Vorhandene Pakete bevorzugen. Welche das im Projekt sind, nennt der Projekt-Skill.
 
 # Ladezeit beim Start
 
-Den Ablauf beim Öffnen der App mit Messwerten (Größe des Haupt-Chunks und des CSS, mit Datum) hält der
+Den Ablauf beim Öffnen der App mit Messwerten (Größe des JavaScripts beim Start und des CSS, mit Datum) hält der
 Projekt-Skill fest, damit eine spätere Messung einen Vergleich hat.
