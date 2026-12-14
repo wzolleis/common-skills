@@ -44,7 +44,8 @@ Die einfachste lesbare Lösung, die die Anforderung erfüllt. Anzeichen für unn
 - eine Abstraktion, ein Hook oder eine Komponente mit nur einem Aufrufer
 - Parameter oder Optionen für Fälle, die es noch nicht gibt
 - eigener Code, wo es schon eine Funktion in `shared/` oder eine Bibliothek im Projekt gibt (z. B. Temporal,
-  `cn`, zod)
+  `cn`, zod). Ob für ein neues Problem eine Bibliothek oder eigener Code besser ist, regelt `dependencies`
+  („Bibliothek oder eigener Code“).
 - ein Umbau, der nichts vereinfacht, z. B. Dauern mit Temporal statt in Millisekunden zu rechnen
 
 ## Randfälle

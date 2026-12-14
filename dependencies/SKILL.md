@@ -1,13 +1,33 @@
 ---
 name: dependencies
-description: Wie wir npm-Dependencies prüfen und aktualisieren - Bericht mit npm outdated und npm audit, Updates innerhalb der Ranges, Major-Updates einzeln mit Skills und Codemods der Pakete, Lücken in indirekten Dependencies, overrides, Install-Skripte (allowScripts), min-release-age, @types/node und fest gesetzte Versionen. Verwenden, wenn der User Dependencies prüfen oder aktualisieren möchte, bei Sicherheitslücken aus npm audit und wenn npm install Lücken, ERESOLVE-Warnungen oder ungeregelte Install-Skripte meldet.
+description: Wie wir npm-Dependencies auswählen, prüfen und aktualisieren - Bibliothek oder eigener Code, Bericht mit npm outdated und npm audit, Updates innerhalb der Ranges, Major-Updates einzeln mit Skills und Codemods der Pakete, Lücken in indirekten Dependencies, overrides, Install-Skripte (allowScripts), min-release-age, @types/node und fest gesetzte Versionen. Verwenden, wenn der User Dependencies prüfen oder aktualisieren möchte, bei Sicherheitslücken aus npm audit wenn npm install Lücken, ERESOLVE-Warnungen oder ungeregelte Install-Skripte meldet, und bevor für ein allgemeines Problem (Parser, Editor, Diff …) eine Bibliothek aufgenommen oder eigener Code geschrieben wird.
 ---
 
 # Dependencies
 
-Gilt für Projekte mit npm und Node. Hier steht, wie bestehende Dependencies aktualisiert und Sicherheitslücken
-geschlossen werden. Was beim Aufnehmen einer neuen Dependency gilt, beschreibt `performance`. Was nur ein Projekt
+Gilt für Projekte mit npm und Node. Hier steht, wann eine Bibliothek statt eigenem Code aufgenommen wird und wie
+bestehende Dependencies aktualisiert und Sicherheitslücken geschlossen werden. Wie die Größe einer neuen Dependency
+gemessen wird, beschreibt `performance`. Was nur ein Projekt
 betrifft (Sonderfälle, Freigaben, Overrides, offene Updates), steht im Projekt-Skill `dependencies-<suffix>`.
+
+# Bibliothek oder eigener Code
+
+Bevor für ein allgemeines Problem eine Bibliothek aufgenommen oder eigener Code geschrieben wird:
+
+1. **Abschätzen, wie viel eigener Code entstünde und wie viel der Bibliothek genutzt würde.**
+   - Nur wenig wird genutzt, und eigener Code bleibt kurz und überschaubar: eigener Code. Beispiel: ein paar Zeilen,
+     die Markdown-Zeichen um eine Auswahl setzen.
+   - Viel eigener Code für etwas Gelöstes mit vielen Randfällen (Parser, Editor, Diff, Datumsrechnung), und die
+     Bibliothek ist gut gepflegt: Bibliothek. Beispiele: `jsonc-parser` statt eines eigenen JSON-Parsers, CodeMirror
+     statt eines Textfelds mit eigener Tastatur- und Cursorlogik.
+2. **Pflege prüfen und dem User als Tabelle zeigen:** Herausgeber und Maintainer, Downloads pro Woche, Releases im
+   letzten Jahr, letzter Commit, offene Issues, Lizenz, Abhängigkeiten, Install-Skripte, bekannte Lücken (OSV unter
+   `api.osv.dev`, `npm audit`, GitHub Advisories). Ein altes Release ist kein Mangel, wenn die Bibliothek fertig ist
+   und das Repository gepflegt wird. Ein archiviertes Repository kann ein Umzug sein: `repository` in `npm view`
+   zeigt, wo entwickelt wird.
+3. **Größe im Browser messen** nach `performance`: Build vorher und nachher, Haupt-Chunk und der Chunk der Seite,
+   die die Bibliothek lädt.
+4. **Der User entscheidet.** Der Agent empfiehlt und begründet, nimmt aber keine neue Bibliothek ohne Zustimmung auf.
 
 # Wann
 

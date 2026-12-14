@@ -63,8 +63,8 @@ Für welche Aggregate es im Projekt umgesetzt ist, steht im Projekt-Skill.
 
 # Dependencies
 
-Beim Aufnehmen einer neuen Dependency oder einer neuen Version einer Dependency (wie Updates ablaufen, beschreibt
-der Skill `dependencies`):
+Beim Aufnehmen einer neuen Dependency oder einer neuen Version einer Dependency (ob überhaupt eine Bibliothek
+aufgenommen wird und wie Updates ablaufen, beschreibt der Skill `dependencies`):
 
 - `npm run build` vorher und nachher vergleichen: Wird das JavaScript beim Start oder das CSS deutlich größer?
   Zum JavaScript beim Start gehören der Haupt-Chunk und alle Chunks, die `dist/index.html` per `modulepreload`
