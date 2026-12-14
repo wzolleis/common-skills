@@ -33,9 +33,10 @@ Backends (Skill `backend-modules`).
 
 # Was in shared/ erlaubt ist
 
-- **Imports:** andere Dateien aus `shared/`, `zod`, `temporal-polyfill` und die Bibliotheken, die aus dem
-  Datenbankschema Zod-Schemas erzeugen (z. B. `drizzle-zod` mit dem Schema der Tabellen). Welche das im Projekt
-  sind, nennt der Projekt-Skill.
+- **Imports:** andere Dateien aus `shared/` und reine Bibliotheken, die ohne Browser-, Node- und Datenbankzugriff
+  laufen, z. B. `zod`, `temporal-polyfill`, `jsonc-parser` oder die Bibliotheken, die aus dem Datenbankschema
+  Zod-Schemas erzeugen (z. B. `drizzle-zod` mit dem Schema der Tabellen). Eine neue Bibliothek in `shared/` wird
+  im Browser mitgeladen, sie braucht deshalb eine Begründung (Skill `performance`).
 - **Nicht erlaubt:** React, Browser-APIs (`window`, `document`, `localStorage`, `fetch`), Node-APIs
   (`node:*`, `process`, `Buffer`), die Datenbankverbindung und alles aus `src/` oder dem Backend.
 - Keine Geheimnisse in Schemas: Hashes und Schlüssel werden mit `.omit(…)` entfernt, sie verlassen nie
