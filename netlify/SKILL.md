@@ -78,6 +78,9 @@ sie aus den Einstellungen der Site bei Netlify, und das sind die Werte der **Pro
 - Die Site ist mit dem GitHub-Repo verbunden: jeder Push auf `main` deployt die Produktion, jeder Pull Request
   bekommt eine **Deploy-Preview**. Die Checks der Netlify-GitHub-App (`deploy/netlify` u. a.) zeigen das Ergebnis,
   der Link zur Preview steht im Check `deploy/netlify`.
+- **Buildzeit sparen:** Jeder Merge nach `main` und jeder PR löst einen Build aus, auch ohne Code-Änderung. Ein PR,
+  der nur Dokumentation ändert, wird deshalb nicht von selbst gemerged, sondern nur, wenn der User es ausdrücklich
+  verlangt. Besser: Beschreibung und Umsetzung auf demselben Branch, dann gibt es einen Merge und einen Build.
 - `npx netlify status` zeigt Site und Verknüpfung, `npx netlify open` öffnet die Site.
 - Befehle, die interaktiv fragen (`netlify login`, `netlify init`), führt der User mit `! npx netlify …` aus.
 
