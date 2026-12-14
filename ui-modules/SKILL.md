@@ -28,6 +28,7 @@ Stack: React, tanstack-router (file-basiertes Routing), tanstack-query, Tailwind
 | legt eine URL fest                                            | `routes/admin/` oder `routes/user/` |
 | ist ein Test                                                  | neben der getesteten Datei          |
 | testet die ganze Anwendung über den Router (Routen, Rahmen)   | `tests/`                            |
+| ist eine gemeinsame Hilfe der Tests (Setup, Mocks, Rendern)   | `tests/`                            |
 | bildet im gemockten Modus das Backend nach (MSW-Handler)      | `mocks/`                            |
 
 Beispiel Todo-Liste: `api/todos.ts`, `views/todos.ts` mit `useTodos`, `features/todos/use-cases/use-add-todo.ts`,
@@ -65,7 +66,8 @@ Beispiel Todo-Liste: `api/todos.ts`, `views/todos.ts` mit `useTodos`, `features/
   antworten mit denselben Statuscodes wie ein echtes Backend.
 - **`tests/`**: nur Tests, die die ganze Anwendung über den Router rendern (`routeTree`, `UserProvider`), z. B.
   die Routen, die Navigation oder das Dashboard. Eine Datei pro Thema. Alle anderen Tests liegen neben der
-  getesteten Datei als `<name>.test.ts(x)`.
+  getesteten Datei als `<name>.test.ts(x)`. Dazu die gemeinsamen Hilfen aller Tests: das Setup für `setupFiles`
+  von vitest, der fetch-Mock und das Rendern der App.
 
 # Wer darf wen importieren?
 
