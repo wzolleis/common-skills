@@ -87,6 +87,10 @@ function renderDialog() {
   4xx und `{error: "…"}`, der Test erwartet den Text in `role="alert"`.
 - **Gesendete Daten prüfen** über die Aufrufe des fetch-Mocks (Methode, Pfad, Body), nicht über
   interne Zustände der Komponente.
+- **Das Gerüst steht an einer Stelle,** nicht in jeder Testdatei: Aufräumen und Stubs für jsdom in einem Setup
+  (`setupFiles` von vitest), dazu gemeinsame Hilfen für den angemeldeten User, den fetch-Mock und das Rendern der
+  App. Ein Test nennt nur seine eigenen Daten und Endpoints. Wo die Hilfen liegen, nennt der Projekt-Skill. Gibt es
+  sie noch nicht, entstehen sie, sobald der zweite Test dasselbe Gerüst braucht.
 
 ### Oberfläche mit shot
 
