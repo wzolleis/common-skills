@@ -1,6 +1,6 @@
 ---
 name: ui-styling
-description: Regeln für Styling mit Tailwind. Seiten (*-page.tsx) enthalten keine CSS-Klassen außer Layout, wiederkehrende Klassen werden zu Komponenten in src/components/. Verwenden beim Schreiben oder Ändern von JSX unter src/features/, bevor ein className gesetzt wird, beim Anlegen einer neuen Komponente und vor jedem Commit mit Änderungen an .tsx-Dateien.
+description: Regeln für Styling mit Tailwind. Seiten (*-page.tsx) enthalten keine CSS-Klassen außer Layout, ab 4 Klassen an einem Element wird eine benannte Komponente erwogen, wiederkehrende Klassen werden zu Komponenten. Verwenden beim Schreiben oder Ändern von JSX unter src/features/, bevor ein className gesetzt wird, beim Anlegen einer neuen Komponente und vor jedem Commit mit Änderungen an .tsx-Dateien.
 ---
 
 # Styling mit Tailwind
@@ -20,8 +20,12 @@ gehört (`src/components/<art>/` oder `src/features/<feature>/components/`), ent
    Ähnliches gehören in eine Komponente.
 2. **Mehr als 2 Klassen an einem Element in einer Seite: nachfragen.** Braucht ein Element in einer `*-page.tsx` mehr
    als 2 CSS-Klassen, wird der User gefragt, mit Begründung, warum dafür keine Komponente entsteht.
-3. **Feature-Komponenten dürfen stylen.** Die übrigen Komponenten in `src/features/<feature>/components/` dürfen
-   CSS-Klassen verwenden. Auch dort gilt Regel 4.
+3. **Ab 4 Klassen eine Komponente erwägen.** Bevor ein Element in einer Komponente mehr als 3 CSS-Klassen bekommt,
+   wird geprüft, ob eine benannte Komponente den Code lesbarer macht, z. B. `SectionHeader` statt eines `<h2>` mit
+   fünf Klassen. Lesbarkeit zählt auch in Komponenten, nicht nur in Seiten. Ist unklar, ob sich eine Komponente
+   lohnt, wird der User gefragt. Wohin sie gehört, entscheidet `ui-modules`: verwendet sie nur ein Feature, liegt
+   sie in `src/features/<feature>/components/`, sonst in `src/components/<art>/`. In den Bausteinen selbst, also
+   den Komponenten, die eine Formatierung kapseln, sind viele Klassen richtig. Auch hier gilt Regel 4.
 4. **Wiederholung wird eine Komponente.** Steht die gleiche Kombination von CSS-Klassen an mehr als 2 Stellen
    (auch reine Layout-Klassen, über Dateien und Features hinweg), wird daraus eine UI-Komponente.
 5. **Erst wiederverwenden, dann neu anlegen.** Bevor eine Komponente entsteht, in dieser Reihenfolge:
@@ -77,6 +81,8 @@ Welche Bausteine es im Projekt schon gibt, nennt der Projekt-Skill.
 Geprüft werden nur die neuen und geänderten Zeilen im Diff, nicht der Bestand.
 
 - Enthält eine `*-page.tsx` Klassen, die nicht Layout sind, oder ein Element mit mehr als 2 Klassen?
+- Hat ein Element in einer anderen Komponente mehr als 3 Klassen, ohne dass die Komponente ein Baustein ist, der
+  genau diese Formatierung kapselt?
 - Taucht eine Klassen-Kombination jetzt an mehr als 2 Stellen auf?
 
 Bei einem Treffer wird nicht committet. Dem User jede Stelle melden (Datei, Klassen, Begründung, warum keine
