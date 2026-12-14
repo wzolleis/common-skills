@@ -43,6 +43,8 @@ in der Branch Protection von `main` nicht Pflicht, prüft der Agent sie selbst.
   Schlägt ein Check fehl, nicht mergen, sondern dem User den Check und den Link melden.
   Hat der PR keine Checks, nach grünen lokalen Prüfungen aus dem Skill `commit` mergen.
 - **Ohne Code-Änderung**, z. B. nur Markdown unter `features/` oder `.claude/skills/`: nicht warten, sofort mergen.
+  **Ausnahme Netlify:** Baut jeder Merge nach `main` (Skill `netlify`, „Buildzeit sparen“), wird ein PR ohne
+  Code-Änderung nicht gemerged, nur auf ausdrückliche Nachfrage des Users. Den PR offen lassen und den Link melden.
   ```sh
   gh pr merge <nr> --squash
   ```
