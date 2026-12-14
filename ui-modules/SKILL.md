@@ -74,7 +74,8 @@ Beispiel Todo-Liste: `api/todos.ts`, `views/todos.ts` mit `useTodos`, `features/
 - `routes` → `features`, `application`, `components`
 - `application` → `features`, `components`, `lib`, `views`, `common`
 - `features` → `components`, `lib`, `views`, `api`, `common`, `@shared`. Features importieren nicht aus anderen
-  Features.
+  Features. Aus `application/` nur die Definitionen in `application/navigation` (Navigations-Items, Kataloge und
+  reine Funktionen dazu), keine Komponenten und nichts aus `layout` oder `breadcrumb`.
 - `lib` → `lib`, `common`, `@shared` und Bibliotheken. Nie `api`, `views` oder `components`. Ausnahme: `lib/mock.ts`
   startet den Mock aus `mocks/browser.ts`.
 - `mocks` → `mocks`, `@shared` und Bibliotheken. Tests aller Verzeichnisse dürfen aus `mocks/` importieren,
